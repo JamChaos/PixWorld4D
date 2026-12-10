@@ -16,12 +16,38 @@
     p { max-width: 54ch; font-size: 1.1rem; line-height: 1.7; margin: 2rem 0; }
     a { display: inline-block; background: #14574f; color: white; padding: .8rem 1.25rem; border-radius: .35rem; font-weight: 600; text-decoration: none; }
     a:hover { background: #103e38; } a:focus-visible { outline: 3px solid #326f96; outline-offset: 4px; }
+    .authors, .institutions { display: flex; justify-content: center; flex-wrap: wrap; max-width: 100%; }
+    .authors { gap: .15rem .55rem; margin: 1.75rem auto .6rem; }
+    .institutions { gap: .2rem 1.25rem; margin: 0 auto 2rem; font-size: .95rem; color: #405250; }
+    .authors sup, .institutions sup { font-size: .7em; color: #17685d; }
+    h1, h2 { text-align: center; margin-left: auto; margin-right: auto; }
   </style>
 </head>
 <body>
   <main>
     <h1>PixWorld<span>4D</span></h1>
     <h2>Unified Video Generation and 4D Reconstruction through Gaussian Transport</h2>
+    <p class="authors">
+      <span>Minchao Jiang<sup>1,5,2</sup>,</span>
+      <span>Yuechuan Pu<sup>2</sup>,</span>
+      <span>Hao Li<sup>2</sup>,</span>
+      <span>Shuangkang Fang<sup>3</sup>,</span>
+      <span>Teng Chen<sup>2</sup>,</span>
+      <span>Cheng Chi<sup>2</sup>,</span>
+      <span>Qizeng Jia<sup>2</sup>,</span>
+      <span>Bing Wang<sup>2</sup>,</span>
+      <span>Guang Chen<sup>2</sup>,</span>
+      <span>Hangjun Ye<sup>2</sup>,</span>
+      <span>Xiaoxuan Ma<sup>4</sup>,</span>
+      <span>Wentao Zhu<sup>3,5</sup></span>
+    </p>
+    <p class="institutions">
+      <span><sup>1</sup> Shanghai Jiao Tong University</span>
+      <span><sup>2</sup> Xiaomi EV</span>
+      <span><sup>3</sup> Ningbo Institute of Digital Twin</span>
+      <span><sup>4</sup> Carnegie Mellon University</span>
+      <span><sup>5</sup> Eastern Institute of Technology, Ningbo</span>
+    </p>
     <p>Given sparse frames from a monocular video, PixWorld4D reconstructs a moving 3D scene and renders it at new times and viewpoints. It combines optical flow with depth to transport 3D Gaussians between frames.</p>
     <a href="https://github.com/JamChaos/PixWorld4D">View on GitHub</a>
   </main>
