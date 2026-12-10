@@ -12,6 +12,8 @@
 
 <p align="center"><a href="https://jamchaos.github.io/PixWorld4D/">Project page</a></p>
 
+![PixWorld4D reconstructions with motion trajectories, generated RGB frames and optical flow over time, and novel viewpoints at a fixed time.](assets/teaser.png)
+
 ## TODO
 
 - [ ] Post the paper on arXiv
