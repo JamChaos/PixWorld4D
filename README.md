@@ -3,13 +3,14 @@
 <p align="center">This is the official code repository for the <a href="https://jamchaos.github.io/PixWorld4D/assets/PixWorld4D.pdf">PixWorld4D paper</a>.</p>
 
 <p align="center">
-  Minchao Jiang<sup>1,5,2</sup>, Yuechuan Pu<sup>2</sup>, Hao Li<sup>2</sup>, Shuangkang Fang<sup>3</sup>, Teng Chen<sup>2</sup>, Cheng Chi<sup>2</sup>,<br>
-  Qizeng Jia<sup>2</sup>, Bing Wang<sup>2</sup>, Guang Chen<sup>2</sup>, Hangjun Ye<sup>2</sup>, Xiaoxuan Ma<sup>4</sup>, Wentao Zhu<sup>3,5</sup>
+  Minchao Jiang<sup>1,2,3</sup>&emsp;Yuechuan Pu<sup>3</sup>&emsp;Hao Li<sup>3</sup>&emsp;Shuangkang Fang<sup>4</sup><br>
+  Teng Chen<sup>3</sup>&emsp;Cheng Chi<sup>3</sup>&emsp;Qizeng Jia<sup>3</sup>&emsp;Bing Wang<sup>3</sup><br>
+  Guang Chen<sup>3</sup>&emsp;Hangjun Ye<sup>3</sup>&emsp;Xiaoxuan Ma<sup>5</sup>&emsp;Wentao Zhu<sup>4,2</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> Shanghai Jiao Tong University &nbsp;·&nbsp; <sup>2</sup> Xiaomi EV &nbsp;·&nbsp; <sup>3</sup> Ningbo Institute of Digital Twin<br>
-  <sup>4</sup> Carnegie Mellon University &nbsp;·&nbsp; <sup>5</sup> Eastern Institute of Technology, Ningbo
+  <sup>1</sup>Shanghai Jiao Tong University&emsp;<sup>2</sup>Eastern Institute of Technology, Ningbo&emsp;<sup>3</sup>Xiaomi EV<br>
+  <sup>4</sup>Ningbo Institute of Digital Twin&emsp;<sup>5</sup>Carnegie Mellon University
 </p>
 
 <p align="center"><a href="https://jamchaos.github.io/PixWorld4D/">Project page</a></p>
