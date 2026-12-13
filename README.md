@@ -1,5 +1,7 @@
 <h1 align="center">PixWorld4D: Unified Video Generation and 4D Reconstruction through Gaussian Transport</h1>
 
+<p align="center">This is the official code repository for the <a href="https://jamchaos.github.io/PixWorld4D/assets/PixWorld4D.pdf">PixWorld4D paper</a>.</p>
+
 <p align="center">
   Minchao Jiang<sup>1,5,2</sup>, Yuechuan Pu<sup>2</sup>, Hao Li<sup>2</sup>, Shuangkang Fang<sup>3</sup>, Teng Chen<sup>2</sup>, Cheng Chi<sup>2</sup>,<br>
   Qizeng Jia<sup>2</sup>, Bing Wang<sup>2</sup>, Guang Chen<sup>2</sup>, Hangjun Ye<sup>2</sup>, Xiaoxuan Ma<sup>4</sup>, Wentao Zhu<sup>3,5</sup>
