@@ -109,7 +109,7 @@
         <a class="diagram" href="assets/method.webp" target="_blank" rel="noopener" title="Open the full-resolution diagram">
           <img src="assets/method.webp" width="2450" height="1074" loading="lazy" alt="PixWorld4D uses a shared diffusion transformer with RGB, flow and Gaussian heads. It transports observed Gaussians to the target time and renders them from new viewpoints.">
         </a>
-        <p>A shared diffusion transformer predicts <strong>RGB frames, optical flow, depth and 3D Gaussians</strong> from sparse views. Optical flow tells us where a pixel moves in the image. Depth lets us map that motion into 3D. <strong>Gaussian transport</strong> moves Gaussians from the observations on either side of the target time and updates their appearance. Rendering the resulting scene guides the last denoising steps, helping the video model preserve fine details such as the markings on a butterfly’s wings.</p>
+        <p>A shared diffusion transformer predicts <strong>RGB frames, optical flow, depth and 3D Gaussians</strong> from sparse views. Optical flow tells us where a pixel moves in the image. Depth lets us map that motion into 3D. <strong>Gaussian transport</strong> moves Gaussians from the observations on either side of the target time and updates their appearance. Rendering the resulting scene guides the denoising steps, helping the video model preserve fine details such as the markings on a butterfly’s wings.</p>
       </div>
     </section>
 
