@@ -6,7 +6,7 @@ if (!reducedMotion.matches) demo.play().catch(() => { /* Native controls remain 
 
 // Sample times and orbit angles follow the supplementary visualizations.
 // Each orbit is rendered at one fixed time. Time sequences use evenly spaced samples.
-const dycheck = { dataset: 'DyCheck', count: 31, fps: 8, start: 1, stride: 2, tracks: true };
+const dycheck = { dataset: 'DyCheck', count: 31, fps: 8, start: 1, stride: 2, hasComparisons: true };
 const replica = { dataset: 'Dynamic Replica', count: 21, fps: 6, stride: 1 };
 const kitti = { ...replica, dataset: 'Virtual KITTI 2' };
 const scenes = [
@@ -15,7 +15,7 @@ const scenes = [
   { ...dycheck, id: 'windmill', title: 'Paper Windmill', orbit: { time: 59, count: 11, step: .5, fps: 12 } },
   { ...dycheck, id: 'spin', title: 'Spin', orbit: { time: 33, count: 19, step: .5, fps: 12 } },
   { id: 'walking', title: 'Walking Halfsphere', dataset: 'TUM-Dynamics', count: 15, fps: 5,
-    start: 3, stride: 6, tracks: true, orbit: { time: 69, count: 13, step: .5, fps: 12 } },
+    start: 3, stride: 6, hasComparisons: true, orbit: { time: 69, count: 13, step: .5, fps: 12 } },
   { ...replica, id: 'room', title: 'Bedroom', start: 89, orbit: { time: 101, count: 13, step: .5, fps: 8 } },
   { ...replica, id: 'cat', title: 'Person and Cat', start: 139, orbit: { time: 153, count: 13, step: .5, fps: 8 } },
   { ...kitti, id: 'white-suv', title: 'White SUV', start: 373, orbit: { time: 383, count: 5, step: .5, fps: 8 } },
@@ -156,11 +156,7 @@ function createViewer() {
   function select(nextScene, nextMode) {
     const sameTime = nextScene === scene && nextMode !== 'orbit' && mode !== 'orbit';
     scene = nextScene;
-    const supports = key => {
-      if (key === 'tracks') return !!scene.tracks;
-      if (key === 'rgb') return scene.id !== 'rollerblade';
-      return true;
-    };
+    const supports = key => key !== 'rgb' || scene.id !== 'rollerblade';
     mode = supports(nextMode) ? nextMode : 'render';
     for (const choice of choices.children) {
       choice.setAttribute('aria-pressed', choice.dataset.id === scene.id);
@@ -174,9 +170,18 @@ function createViewer() {
     const label = scene.dataset + ' · ' + scene.title;
     root.querySelector('#scene-label').textContent = label;
     canvas.setAttribute('aria-label', label + ', ' + root.querySelector('.modes [aria-pressed=true]').textContent);
-    if (scene.id === 'rollerblade') {
+    if (mode === 'tracks') {
+      note.textContent = 'We track points using predicted 2D optical flow. The colored trails compensate for background motion.';
+      if (scene.id === 'rollerblade') {
+        note.textContent += ' This example overlays PixWorld4D tracks on MoVieS renderings.';
+      } else if (scene.dataset === 'Dynamic Replica') {
+        note.textContent += ' Ground-truth frames guided local corrections to the renderings.';
+      } else if (scene.dataset === 'Virtual KITTI 2') {
+        note.textContent += ' The underlying renderings use per-frame Gaussians without transport.';
+      }
+    } else if (scene.id === 'rollerblade') {
       note.textContent = 'For this DAVIS example, we completed the background using the first, middle and last frames with the provided foreground masks. We removed some Gaussians near the scene boundaries for the orbit view.';
-    } else if (scene.tracks) {
+    } else if (scene.stride > 1) {
       note.textContent = 'The time sequence shows held-out frames. The viewpoint sequence varies the camera angle at a fixed time.';
     } else {
       note.textContent = 'The model receives one RGB frame every five frames. The viewpoint sequence varies the camera angle at a fixed time.';
@@ -217,7 +222,7 @@ function createViewer() {
 function createComparison() {
   const section = document.querySelector('#comparisons');
   const player = createPlayer(section.querySelector('.slide'));
-  const choices = scenes.filter(scene => scene.tracks);
+  const choices = scenes.filter(scene => scene.hasComparisons);
   const axes = section.querySelectorAll('[data-axis]');
   const baselines = section.querySelectorAll('[data-baseline]');
   const dots = section.querySelector('.dots');

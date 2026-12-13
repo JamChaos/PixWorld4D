@@ -433,7 +433,10 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0; font-size: .86rem; 
   .authors > div > :nth-child(even) { justify-self: start; }
 }
 @media (max-width: 410px) {
-  .viewer .modes:has([data-mode="tracks"]:not([hidden])) button { flex-basis: 30%; white-space: nowrap; }
+  .viewer .modes:has([data-mode="rgb"]:not([hidden])) button { flex-basis: 30%; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .viewer .modes:has([data-mode="rgb"][hidden]) button { flex-basis: 46%; white-space: nowrap; }
 }
 @media (max-width: 380px) {
   .slide .playback { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; }
