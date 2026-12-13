@@ -5,7 +5,7 @@
 <p align="center">
   Minchao Jiang<sup>1,2,3</sup>&emsp;Yuechuan Pu<sup>3</sup>&emsp;Hao Li<sup>3</sup>&emsp;Shuangkang Fang<sup>4</sup><br>
   Teng Chen<sup>3</sup>&emsp;Cheng Chi<sup>3</sup>&emsp;Qizeng Jia<sup>3</sup>&emsp;Bing Wang<sup>3</sup><br>
-  Guang Chen<sup>3</sup>&emsp;Hangjun Ye<sup>3</sup>&emsp;Xiaoxuan Ma<sup>5</sup>&emsp;Wentao Zhu<sup>4,2</sup>
+  Guang Chen<sup>3</sup>&emsp;Hangjun Ye<sup>3</sup>&emsp;Xiaoxuan Ma<sup>5</sup>&emsp;Wentao Zhu<sup>2,4</sup>
 </p>
 
 <p align="center">
