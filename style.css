@@ -91,7 +91,7 @@ h1 { font-size: clamp(2.4rem, 5.4vw, 3.4rem); letter-spacing: -.02em; }
   font-weight: 500;
 }
 .authors, .affiliations { display: grid; }
-.authors { margin-top: 18px; color: var(--blue); gap: 1px; }
+.authors { margin-top: 18px; gap: 1px; }
 .authors > div, .affiliations > div, nav {
   display: flex;
   justify-content: center;
