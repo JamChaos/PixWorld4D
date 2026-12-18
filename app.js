@@ -1,8 +1,16 @@
 'use strict';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const demo = document.querySelector('.demo video');
-if (!reducedMotion.matches) demo.play().catch(() => { /* Native controls remain available. */ });
+if (!reducedMotion.matches) {
+  const demoObserver = new IntersectionObserver(entries => {
+    for (const { target: video, intersectionRatio } of entries) {
+      if (intersectionRatio < 0.5) continue;
+      demoObserver.unobserve(video);
+      if (!video.played.length) video.play().catch(() => { /* Native controls remain available. */ });
+    }
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.demo video').forEach(video => demoObserver.observe(video));
+}
 
 // Sample times and orbit angles follow the supplementary visualizations.
 // Each orbit is rendered at one fixed time. Time sequences use evenly spaced samples.
