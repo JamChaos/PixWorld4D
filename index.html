@@ -65,7 +65,7 @@
     <figure class="demo" id="parkour">
       <video src="assets/parkour.mp4?v=3" poster="assets/parkour.jpg?v=3" controls muted playsinline loop preload="metadata"
              width="1600" height="900" aria-label="A runner vaults over a wall. The original video and predicted optical flow play side by side, followed by a moving view of the reconstructed scene."></video>
-      <figcaption><strong>Reconstructing motion from sparse frames.</strong> PixWorld4D predicts optical flow and reconstructs dynamic 4D scenes from sparse input frames. Colored trajectories visualize the motion of 3D points across time and viewpoints.</figcaption>
+      <figcaption><strong>Video generation and 4D reconstruction from sparse frames.</strong> PixWorld4D uses optical flow predicted during video generation to reconstruct a dynamic 4D scene. In turn, views rendered from this scene guide the video model’s denoising process.</figcaption>
     </figure>
   </header>
 
