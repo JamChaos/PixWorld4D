@@ -1,15 +1,42 @@
 'use strict';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const demoVideos = document.querySelectorAll('#rollerblade video, #parkour video');
+if (matchMedia('(any-hover: hover)').matches) {
+  for (const video of demoVideos) {
+    const description = video.getAttribute('aria-label');
+    const updateLabel = () => {
+      video.setAttribute('aria-label', (video.paused ? 'Play. ' : 'Pause. ') + description);
+    };
+    const togglePlayback = () => {
+      if (video.paused) video.play().catch(updateLabel);
+      else video.pause();
+    };
+    video.controls = false;
+    video.tabIndex = 0;
+    video.setAttribute('role', 'button');
+    video.style.cursor = 'pointer';
+    video.addEventListener('click', togglePlayback);
+    video.addEventListener('keydown', event => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!event.repeat) togglePlayback();
+    });
+    video.addEventListener('play', updateLabel);
+    video.addEventListener('pause', updateLabel);
+    updateLabel();
+  }
+}
+
 if (!reducedMotion.matches) {
   const demoObserver = new IntersectionObserver(entries => {
     for (const { target: video, intersectionRatio } of entries) {
       if (intersectionRatio < 0.5) continue;
       demoObserver.unobserve(video);
-      if (!video.played.length) video.play().catch(() => { /* Native controls remain available. */ });
+      if (!video.played.length) video.play().catch(() => { /* Manual playback remains available. */ });
     }
   }, { threshold: 0.5 });
-  document.querySelectorAll('.demo video').forEach(video => demoObserver.observe(video));
+  demoVideos.forEach(video => demoObserver.observe(video));
 }
 
 // Sample times and orbit angles follow the supplementary visualizations.
