@@ -294,9 +294,7 @@ function createViewer() {
     const label = scene.dataset + ' · ' + scene.title;
     root.querySelector('#scene-label').textContent = label;
     canvas.setAttribute('aria-label', label + ', ' + root.querySelector('.modes [aria-pressed=true]').textContent);
-    if (mode === 'rgb') {
-      note.textContent = 'PixWorld4D generates this RGB video directly from sparse input frames.';
-    } else if (mode === 'tracks') {
+    if (mode === 'tracks') {
       note.textContent = 'We track points using predicted 2D optical flow. The colored trails compensate for background motion.';
       if (scene.id === 'rollerblade') {
         note.textContent += ' This example overlays PixWorld4D tracks on MoVieS renderings.';
@@ -307,10 +305,11 @@ function createViewer() {
       }
     } else if (scene.id === 'rollerblade') {
       note.textContent = 'For this DAVIS example, we completed the background using the first, middle and last frames with the provided foreground masks. We removed some Gaussians near the scene boundaries for the orbit view.';
-    } else if (scene.stride > 1) {
-      note.textContent = 'The time sequence shows held-out frames. The viewpoint sequence varies the camera angle at a fixed time.';
     } else {
-      note.textContent = 'The model receives one RGB frame every five frames. The viewpoint sequence varies the camera angle at a fixed time.';
+      const timeNote = scene.stride > 1
+        ? 'The time sequence shows held-out frames.'
+        : 'The model receives one RGB frame every five frames.';
+      note.textContent = timeNote + ' The viewpoint sequence varies the camera angle at a fixed time. The RGB tab shows the video generated directly by PixWorld4D.';
     }
     player.show(scene, [[canvas, mode]], orbit, start);
   }
