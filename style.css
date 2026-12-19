@@ -540,7 +540,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0; font-size: .86rem; 
   .authors > div > :nth-child(odd) { justify-self: end; }
   .authors > div > :nth-child(even) { justify-self: start; }
 }
-@media (max-width: 410px) {
+@media (max-width: 450px) {
   .viewer .modes:has([data-mode="rgb"]:not([hidden])) button { flex-basis: 30%; white-space: nowrap; }
 }
 @media (max-width: 360px) {

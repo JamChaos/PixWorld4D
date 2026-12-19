@@ -294,7 +294,9 @@ function createViewer() {
     const label = scene.dataset + ' · ' + scene.title;
     root.querySelector('#scene-label').textContent = label;
     canvas.setAttribute('aria-label', label + ', ' + root.querySelector('.modes [aria-pressed=true]').textContent);
-    if (mode === 'tracks') {
+    if (mode === 'rgb') {
+      note.textContent = 'PixWorld4D generates this RGB video directly from sparse input frames.';
+    } else if (mode === 'tracks') {
       note.textContent = 'We track points using predicted 2D optical flow. The colored trails compensate for background motion.';
       if (scene.id === 'rollerblade') {
         note.textContent += ' This example overlays PixWorld4D tracks on MoVieS renderings.';
