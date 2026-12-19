@@ -295,7 +295,7 @@ function createViewer() {
     root.querySelector('#scene-label').textContent = label;
     canvas.setAttribute('aria-label', label + ', ' + root.querySelector('.modes [aria-pressed=true]').textContent);
     if (mode === 'tracks') {
-      note.textContent = 'We track points using predicted 2D optical flow.';
+      note.textContent = 'We track points using predicted 2D optical flow and depth.';
       if (scene.id === 'rollerblade') {
         note.textContent += ' This example overlays PixWorld4D tracks on MoVieS renderings.';
       } else if (scene.dataset === 'Dynamic Replica') {
