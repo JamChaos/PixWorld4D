@@ -118,7 +118,7 @@ nav a {
   transition: background .2s;
 }
 nav a:hover { background: var(--blue); color: var(--paper); }
-.demo { margin-top: 34px; }
+.demo { margin-top: 34px; container-type: inline-size; }
 .demo-tools, .demo-scenes, .demo-tools button {
   display: flex;
   align-items: center;
@@ -176,6 +176,57 @@ nav a:hover { background: var(--blue); color: var(--paper); }
 @media (max-width: 375px) {
   .demo-scenes button::before { display: none; }
 }
+.demo-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.5%;
+  color: #58687c;
+  background: white;
+  border-bottom: 1px solid #e1e6ee;
+}
+.demo-name {
+  margin: 0 auto 0 1%;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.demo-steps button {
+  min-height: 44px;
+  padding: 0 1.2%;
+  font-size: .8rem;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+.demo-steps button > span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  margin-right: .45em;
+  border-radius: 50%;
+  background: #e8eef6;
+  font-weight: 700;
+}
+.demo-steps button[aria-current="step"] { color: #0b5ed7; font-weight: 700; }
+.demo-steps [aria-current="step"] > span:first-child { color: white; background: #0b5ed7; }
+.demo-steps button:focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  .demo-steps button:hover { color: #0b5ed7; background: #eff6ff; }
+}
+.demo-steps svg { width: 17px; color: #8495ab; }
+@container (max-width: 620px) {
+  .demo-name { display: none; }
+  .demo-steps button { flex: 1; }
+}
+@container (max-width: 510px) {
+  .step-detail { display: none; }
+  .demo-steps svg { width: 14px; }
+}
+/* The two 1600px-wide videos have a 96px baked-in heading. */
+.demo-screen { overflow: hidden; }
+.demo-steps:not([hidden]) + .demo-screen video { margin-top: -6%; }
+.demo-screen:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
 .demo video { width: 100%; height: auto; display: block; background: white; }
 figcaption { margin: 11px auto 0; font-size: .9rem; color: var(--secondary); text-wrap: pretty; }
 figcaption strong { color: var(--ink); }

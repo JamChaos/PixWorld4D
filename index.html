@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://jamchaos.github.io/PixWorld4D/assets/rollerblade.jpg?v=4">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script defer src="app.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header class="hero container">
@@ -66,10 +66,20 @@
         </div>
         <button type="button" class="demo-auto" role="switch" aria-checked="true" aria-label="Auto advance scenes" title="Play both scenes in sequence">Auto</button>
       </div>
-      <video id="skater-video" src="assets/rollerblade.mp4?v=4" poster="assets/rollerblade.jpg?v=4" controls muted playsinline preload="metadata"
-             width="1600" height="900" aria-label="An inline skater jumps in front of a mural. Her jump plays alongside the predicted optical flow, followed by a 4D view with motion trails."></video>
-      <video id="runner-video" src="assets/parkour.mp4?v=5" poster="assets/parkour.jpg?v=3" controls muted playsinline preload="metadata" hidden
-             width="1600" height="900" aria-label="A runner vaults over a wall. The original video and predicted optical flow play side by side, followed by a moving view of the reconstructed scene."></video>
+      <div class="demo-steps" role="group" aria-label="Jump to a video chapter" hidden>
+        <span class="demo-name" aria-hidden="true"></span>
+        <button type="button" data-start="0" aria-label="1. Input frame"><span>1</span>Input<span class="step-detail"> frame</span></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        <button type="button" data-start="0.5" aria-label="2. Video generation"><span>2</span>Video<span class="step-detail"> generation</span></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6M1 12h22m-6-6 6 6-6 6"/></svg>
+        <button type="button" data-start="4.5" aria-label="3. 4D reconstruction"><span>3</span>4D<span class="step-detail"> reconstruction</span></button>
+      </div>
+      <div class="demo-screen">
+        <video id="skater-video" src="assets/rollerblade.mp4?v=4" poster="assets/rollerblade.jpg?v=4" controls muted playsinline preload="metadata"
+               width="1600" height="900" aria-label="An inline skater jumps in front of a mural. Her jump plays alongside the predicted optical flow, followed by a 4D view with motion trails."></video>
+        <video id="runner-video" src="assets/parkour.mp4?v=5" poster="assets/parkour.jpg?v=3" controls muted playsinline preload="metadata" hidden
+               width="1600" height="900" aria-label="A runner vaults over a wall. The original video and predicted optical flow play side by side, followed by a moving view of the reconstructed scene."></video>
+      </div>
       <noscript><a href="assets/parkour.mp4?v=5">Watch Parkour</a></noscript>
       <figcaption><strong>Video generation and 4D reconstruction from sparse frames.</strong> PixWorld4D uses optical flow predicted during video generation to reconstruct a dynamic 4D scene. In turn, views rendered from this scene guide the video model’s denoising process.</figcaption>
     </figure>

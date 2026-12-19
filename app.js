@@ -4,6 +4,9 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const demoButtons = [...document.querySelectorAll('.demo-scenes button')];
 const demoVideos = demoButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
 const autoSwitch = document.querySelector('.demo-auto');
+const demoSteps = document.querySelector('.demo-steps');
+const stepButtons = [...demoSteps.querySelectorAll('button')];
+const stepStarts = stepButtons.map(button => Number(button.dataset.start));
 const linkedDemo = () => demoButtons.findIndex(button => location.hash === '#' + button.id);
 let activeDemo = Math.max(0, linkedDemo());
 let autoAdvance = !reducedMotion.matches;
@@ -11,6 +14,31 @@ let autoAdvance = !reducedMotion.matches;
 function playDemo() {
   demoVideos[activeDemo].play().catch(() => { /* Playback can still be started manually. */ });
 }
+
+let currentStep = -1;
+let stepFrame;
+function syncStep() {
+  cancelAnimationFrame(stepFrame);
+  const video = demoVideos[activeDemo];
+  const time = video.currentTime;
+  let index = stepStarts.length - 1;
+  while (index > 0 && time < stepStarts[index]) index--;
+  if (index !== currentStep) {
+    stepButtons[currentStep]?.removeAttribute('aria-current');
+    stepButtons[index]?.setAttribute('aria-current', 'step');
+    currentStep = index;
+  }
+  // The input frame lasts only half a second, shorter than some timeupdate intervals.
+  if (!video.paused && !video.ended) stepFrame = requestAnimationFrame(syncStep);
+}
+
+stepButtons.forEach((button, i) => {
+  button.addEventListener('click', () => {
+    demoVideos[activeDemo].currentTime = stepStarts[i];
+    syncStep();
+    playDemo();
+  });
+});
 
 function showDemo(index, automatic, play = true) {
   const previous = demoVideos[activeDemo];
@@ -27,12 +55,15 @@ function showDemo(index, automatic, play = true) {
     video.loop = i === index && !autoAdvance;
     demoButtons[i].setAttribute('aria-pressed', String(i === index));
   });
+  demoSteps.querySelector('.demo-name').textContent = demoButtons[index].textContent;
+  syncStep();
   if (transferFocus) demoVideos[index].focus({ preventScroll: true });
   if (play) playDemo();
 }
 
 demoButtons.forEach((button, i) => {
   button.addEventListener('click', () => showDemo(i, i === activeDemo && !autoAdvance));
+  for (const event of ['playing', 'pause', 'seeked']) demoVideos[i].addEventListener(event, syncStep);
   demoVideos[i].addEventListener('ended', () => {
     if (autoAdvance && activeDemo === i) showDemo((i + 1) % demoVideos.length, true);
   });
@@ -46,6 +77,7 @@ window.addEventListener('hashchange', () => {
   if (index >= 0) showDemo(index, !reducedMotion.matches, !reducedMotion.matches);
 });
 showDemo(activeDemo, autoAdvance, false);
+demoSteps.hidden = false;
 document.querySelector('.demo-tools').hidden = false;
 if (matchMedia('(any-hover: hover)').matches) {
   for (const video of demoVideos) {
