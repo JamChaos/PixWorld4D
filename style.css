@@ -119,6 +119,63 @@ nav a {
 }
 nav a:hover { background: var(--blue); color: var(--paper); }
 .demo { margin-top: 34px; }
+.demo-tools, .demo-scenes, .demo-tools button {
+  display: flex;
+  align-items: center;
+}
+.demo-tools {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+.demo-tools button {
+  gap: 8px;
+  padding: 0;
+  height: 46px;
+  background: none;
+  border: 0;
+  color: var(--secondary);
+  font-weight: 600;
+  scroll-margin-top: 20px;
+}
+.demo-scenes { gap: clamp(12px, 3vw, 24px); }
+.demo-scenes button {
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin-bottom: -1px;
+}
+.demo-scenes button::before {
+  content: "";
+  width: 42px;
+  height: 28px;
+  border-radius: 5px;
+  background: left 34% / 218% auto no-repeat;
+}
+#rollerblade::before { background-image: url("assets/rollerblade.jpg?v=4"); }
+#parkour::before { background-image: url("assets/parkour.jpg?v=3"); }
+.demo-tools button:hover { color: var(--ink); }
+.demo-scenes button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--blue);
+}
+.demo-auto { font-size: .8rem; }
+.demo-auto::after {
+  content: "";
+  width: 30px;
+  height: 18px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 9px 50%, white 6px, transparent 7px) #858585;
+}
+.demo-auto[aria-checked="true"]::after {
+  background: radial-gradient(circle at 21px 50%, white 6px, transparent 7px) #2572be;
+}
+@media (max-width: 460px) {
+  .demo-tools button { gap: 5px; font-size: .78rem; }
+  .demo-scenes button::before { width: 30px; height: 22px; }
+}
+@media (max-width: 375px) {
+  .demo-scenes button::before { display: none; }
+}
 .demo video { width: 100%; height: auto; display: block; background: white; }
 figcaption { margin: 11px auto 0; font-size: .9rem; color: var(--secondary); text-wrap: pretty; }
 figcaption strong { color: var(--ink); }

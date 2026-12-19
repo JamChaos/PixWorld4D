@@ -1,7 +1,52 @@
 'use strict';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const demoVideos = document.querySelectorAll('#rollerblade video, #parkour video');
+const demoButtons = [...document.querySelectorAll('.demo-scenes button')];
+const demoVideos = demoButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+const autoSwitch = document.querySelector('.demo-auto');
+const linkedDemo = () => demoButtons.findIndex(button => location.hash === '#' + button.id);
+let activeDemo = Math.max(0, linkedDemo());
+let autoAdvance = !reducedMotion.matches;
+
+function playDemo() {
+  demoVideos[activeDemo].play().catch(() => { /* Playback can still be started manually. */ });
+}
+
+function showDemo(index, automatic, play = true) {
+  const previous = demoVideos[activeDemo];
+  const transferFocus = document.activeElement === previous;
+  if (index !== activeDemo) {
+    previous.pause();
+    previous.currentTime = 0;
+  }
+  activeDemo = index;
+  autoAdvance = automatic;
+  autoSwitch.setAttribute('aria-checked', String(autoAdvance));
+  demoVideos.forEach((video, i) => {
+    video.hidden = i !== index;
+    video.loop = i === index && !autoAdvance;
+    demoButtons[i].setAttribute('aria-pressed', String(i === index));
+  });
+  if (transferFocus) demoVideos[index].focus({ preventScroll: true });
+  if (play) playDemo();
+}
+
+demoButtons.forEach((button, i) => {
+  button.addEventListener('click', () => showDemo(i, i === activeDemo && !autoAdvance));
+  demoVideos[i].addEventListener('ended', () => {
+    if (autoAdvance && activeDemo === i) showDemo((i + 1) % demoVideos.length, true);
+  });
+  demoVideos[i].addEventListener('playing', () => {
+    if (autoAdvance) demoVideos[(i + 1) % demoVideos.length].preload = 'auto';
+  });
+});
+autoSwitch.addEventListener('click', () => showDemo(activeDemo, !autoAdvance));
+window.addEventListener('hashchange', () => {
+  const index = linkedDemo();
+  if (index >= 0) showDemo(index, !reducedMotion.matches, !reducedMotion.matches);
+});
+showDemo(activeDemo, autoAdvance, false);
+document.querySelector('.demo-tools').hidden = false;
 if (matchMedia('(any-hover: hover)').matches) {
   for (const video of demoVideos) {
     const description = video.getAttribute('aria-label');
@@ -30,13 +75,13 @@ if (matchMedia('(any-hover: hover)').matches) {
 
 if (!reducedMotion.matches) {
   const demoObserver = new IntersectionObserver(entries => {
-    for (const { target: video, intersectionRatio } of entries) {
+    for (const { intersectionRatio } of entries) {
       if (intersectionRatio < 0.5) continue;
-      demoObserver.unobserve(video);
-      if (!video.played.length) video.play().catch(() => { /* Manual playback remains available. */ });
+      demoObserver.disconnect();
+      if (!demoVideos[activeDemo].played.length) playDemo();
     }
   }, { threshold: 0.5 });
-  demoVideos.forEach(video => demoObserver.observe(video));
+  demoObserver.observe(document.querySelector('.demo'));
 }
 
 // Sample times and orbit angles follow the supplementary visualizations.
