@@ -1,6 +1,7 @@
 'use strict';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchPlayer = !matchMedia('(any-hover: hover)').matches;
 const demoButtons = [...document.querySelectorAll('.demo-scenes button')];
 const demoVideos = demoButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
 const autoSwitch = document.querySelector('.demo-auto');
@@ -28,7 +29,12 @@ function syncStep() {
     stepButtons[index]?.setAttribute('aria-current', 'step');
     currentStep = index;
   }
-  // The input frame lasts only half a second, shorter than some timeupdate intervals.
+  // Keep the mobile control bar clear of the three frame numbers during the intro.
+  if (touchPlayer) {
+    const controls = index !== 0 || video.paused;
+    if (video.controls !== controls) video.controls = controls;
+  }
+  // Follow the media clock so the highlighted chapter changes with the picture.
   if (!video.paused && !video.ended) stepFrame = requestAnimationFrame(syncStep);
 }
 
@@ -79,7 +85,13 @@ window.addEventListener('hashchange', () => {
 showDemo(activeDemo, autoAdvance, false);
 demoSteps.hidden = false;
 document.querySelector('.demo-tools').hidden = false;
-if (matchMedia('(any-hover: hover)').matches) {
+if (touchPlayer) {
+  for (const video of demoVideos) {
+    video.addEventListener('click', () => {
+      if (!video.controls) video.pause();
+    });
+  }
+} else {
   for (const video of demoVideos) {
     const description = video.getAttribute('aria-label');
     const updateLabel = () => {
