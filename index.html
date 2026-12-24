@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixWorld4D | Unified Video Generation and 4D Reconstruction through Gaussian Transport</title>
+  <meta name="description" content="PixWorld4D uses Gaussian transport to turn sparse frames from a single camera into a dynamic 3D scene. Explore renderings at new times and viewpoints.">
+  <meta property="og:title" content="PixWorld4D">
+  <meta property="og:description" content="Unified Video Generation and 4D Reconstruction through Gaussian Transport">
+  <meta property="og:image" content="https://jamchaos.github.io/PixWorld4D/assets/rollerblade.jpg?v=4">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="app.js?v=11"></script>
+</head>
+<body>
+  <header class="hero container">
+    <h1>PixWorld4D</h1>
+    <p class="subtitle">Unified Video Generation and 4D Reconstruction through Gaussian Transport</p>
+    <div class="authors">
+      <div>
+        <span>Minchao Jiang<sup>1,2,3,*</sup></span>
+        <span>Yuechuan Pu<sup>3,*</sup></span>
+        <span>Hao Li<sup>3</sup></span>
+        <span>Shuangkang Fang<sup>4</sup></span>
+      </div>
+      <div>
+        <span>Teng Chen<sup>3</sup></span>
+        <span>Cheng Chi<sup>3</sup></span>
+        <span>Qizeng Jia<sup>3</sup></span>
+        <span>Bing Wang<sup>3,†</sup></span>
+      </div>
+      <div>
+        <span>Guang Chen<sup>3</sup></span>
+        <span>Hangjun Ye<sup>3</sup></span>
+        <span>Xiaoxuan Ma<sup>5</sup></span>
+        <span>Wentao Zhu<sup>2,4,✉︎</sup></span>
+      </div>
+    </div>
+    <div class="affiliations">
+      <div>
+        <span><sup>1</sup>Shanghai Jiao Tong University</span>
+        <span><sup>2</sup>Eastern Institute of Technology, Ningbo</span>
+        <span><sup>3</sup>Xiaomi EV</span>
+      </div>
+      <div>
+        <span><sup>4</sup>Ningbo Institute of Digital Twin</span>
+        <span><sup>5</sup>Carnegie Mellon University</span>
+      </div>
+      <div style="margin-top: 4px">
+        <span><sup>*</sup>Equal contribution</span>
+        <span><sup>†</sup>Project lead</span>
+        <span><sup>✉︎</sup>Corresponding author</span>
+      </div>
+    </div>
+    <nav aria-label="Project resources">
+      <a href="https://arxiv.org/abs/2612.34562" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>
+        arXiv
+      </a>
+      <a href="https://github.com/JamChaos/PixWorld4D" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.2c-3.25.7-3.94-1.39-3.94-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97a2.53 2.53 0 0 1 .74-1.57c-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.33 1.21-3.15-.12-.29-.52-1.49.12-3.11 0 0 .99-.32 3.22 1.2a11.2 11.2 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.65 1.62.25 2.82.13 3.11a4.52 4.52 0 0 1 1.21 3.15c0 4.49-2.74 5.48-5.35 5.77.42.36.8 1.07.8 2.17v3.25c0 .32.21.68.81.57A11.7 11.7 0 0 0 12 .6Z"/></svg>
+        GitHub
+      </a>
+      <a href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7c-4 0 0 9-5 9 5 0 1 9 5 9h2M15 3h2c4 0 0 9 5 9-5 0-1 9-5 9h-2M9 9h6m-3 0v7"/></svg>
+        BibTeX
+      </a>
+    </nav>
+    <figure class="demo" id="demo">
+      <div class="demo-tools" hidden>
+        <div class="demo-scenes" role="group" aria-label="Choose a scene">
+          <button type="button" id="rollerblade" aria-controls="skater-video" aria-pressed="true">Rollerblade</button>
+          <button type="button" id="parkour" aria-controls="runner-video" aria-pressed="false">Parkour</button>
+        </div>
+        <button type="button" class="demo-auto" role="switch" aria-checked="true" aria-label="Auto advance scenes" title="Play both scenes in sequence">Auto</button>
+      </div>
+      <div class="demo-steps" role="group" aria-label="Jump to a video chapter" hidden>
+        <span class="demo-name" aria-hidden="true"></span>
+        <button type="button" data-start="0" aria-label="1. Input frames"><span>1</span>Input<span class="step-detail"> frames</span></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        <button type="button" data-start="1" aria-label="2. Video generation"><span>2</span>Video<span class="step-detail"> generation</span></button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6M1 12h22m-6-6 6 6-6 6"/></svg>
+        <button type="button" data-start="5" aria-label="3. 4D reconstruction"><span>3</span>4D<span class="step-detail"> reconstruction</span></button>
+      </div>
+      <div class="demo-screen">
+        <video id="skater-video" src="assets/rollerblade.mp4?v=5" poster="assets/rollerblade-input.webp" controls muted playsinline preload="metadata"
+               width="1600" height="900" aria-label="An inline skater jumps in front of a mural. Input frames 6, 16 and 26 appear side by side, followed by the video with predicted optical flow and a 4D view with motion trails."></video>
+        <video id="runner-video" src="assets/parkour.mp4?v=9" poster="assets/parkour-input.webp" controls muted playsinline preload="metadata" hidden
+               width="1600" height="900" aria-label="A runner vaults over a wall. Input frames 24, 34 and 44 appear side by side, followed by the video with predicted optical flow and a 4D view with motion trails."></video>
+      </div>
+      <noscript><a href="assets/parkour.mp4?v=9">Watch Parkour</a></noscript>
+      <figcaption><strong>Video generation and 4D reconstruction from sparse frames.</strong> PixWorld4D uses optical flow predicted during video generation to reconstruct a dynamic 4D scene. In turn, views rendered from this scene guide the video model’s denoising process. For both DAVIS sequences, camera poses are estimated using Depth Anything 3 (DA3).</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section id="abstract" aria-labelledby="abstract-title">
+      <div class="container">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Video generation and 4D Gaussian reconstruction provide complementary capabilities for modeling dynamic worlds. Video generation offers strong temporal priors but lacks explicit geometry and cross-view consistency. Gaussian reconstruction recovers a structured, renderable scene but struggles to infer continuous motion at unobserved times from sparse observations. We present <strong>PixWorld4D</strong>, a unified framework that combines video generation and 4D reconstruction. Given sparse observations from a monocular video, a shared video backbone jointly predicts RGB frames and optical flow, while a Gaussian head predicts depth and per-pixel 3D Gaussians. To establish consistent correspondences between generated pixels and a time-varying 3D scene representation, we propose <strong>Gaussian transport</strong>, which combines pixel correspondences from the generated flow with reconstructed depth to propagate Gaussians from observed times to target times. This transport converts generated pixel motion into explicit scene dynamics. The generated RGB frames and optical flow thus provide continuous dynamic observations for the Gaussian scene, while renderings of the transported Gaussians constrain video denoising with geometric structure and appearance details. This bidirectional interaction allows PixWorld4D to recover a dynamic 4D scene from sparse observations and render it at unobserved times and from novel viewpoints. Experiments on novel-view synthesis, tracking, and video generation demonstrate the mutual benefits of coupling generation and reconstruction.</p>
+      </div>
+    </section>
+
+    <section id="scenes" aria-labelledby="scenes-title" hidden>
+      <div class="container">
+        <h2 id="scenes-title">4D Sparse Reconstructions</h2>
+        <p class="intro">Pick a scene below. Drag across the image to scrub through time, or select <strong>Viewpoint</strong> to move the camera around a frozen moment.</p>
+        <div class="viewer">
+          <div class="stage">
+            <canvas role="img" aria-label="Scene rendering"></canvas>
+            <span class="badge" id="scene-label"></span>
+            <p class="status" role="status" hidden></p>
+          </div>
+          <div class="bar">
+            <div class="playback">
+              <button class="play">Play</button>
+              <input type="range" min="0" max="17" value="0" aria-label="Frame">
+              <span class="position"></span>
+            </div>
+            <div class="modes" role="group" aria-label="Visualization">
+              <button data-mode="render" aria-pressed="true">Time</button>
+              <button data-mode="orbit" aria-pressed="false">Viewpoint</button>
+              <button data-mode="rgb" aria-pressed="false" title="Video generated directly by PixWorld4D from sparse input frames">RGB</button>
+              <button data-mode="flow" aria-pressed="false">Optical flow</button>
+              <button data-mode="tracks" aria-pressed="false">Tracks</button>
+            </div>
+          </div>
+        </div>
+        <div class="thumbs" role="group" aria-label="Scenes"></div>
+        <p class="note" id="scene-note"></p>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <div class="container">
+        <h2 id="method-title">Methodology</h2>
+        <a class="diagram" href="assets/method.webp?v=pixel-dit" target="_blank" rel="noopener" title="Open the full-resolution diagram">
+          <img src="assets/method.webp?v=pixel-dit" width="2450" height="1074" loading="lazy" alt="PixWorld4D uses a shared pixel-space diffusion transformer with RGB, flow and Gaussian heads. It transports observed Gaussians to the target time and renders them from new viewpoints.">
+        </a>
+        <p>A shared diffusion transformer predicts <strong>RGB frames, optical flow, depth and 3D Gaussians</strong> from sparse views. Optical flow tells us where a pixel moves in the image. Depth lets us map that motion into 3D. <strong>Gaussian transport</strong> moves Gaussians from the observations on either side of the target time and updates their appearance. Rendering the resulting scene guides the denoising steps, helping the video model preserve fine details such as the markings on a butterfly’s wings.</p>
+      </div>
+    </section>
+
+    <section id="comparisons" aria-labelledby="comparisons-title" hidden>
+      <div class="container">
+        <h2 id="comparisons-title">Comparisons</h2>
+        <p class="intro">Drag the divider to compare methods at the same timestamp. The smaller image shows the ground truth.</p>
+        <div class="compare-mode modes" role="group" aria-label="Comparison mode">
+          <button data-axis="time" aria-pressed="true">Time</button>
+          <button data-axis="viewpoint" aria-pressed="false">Viewpoint</button>
+        </div>
+        <div class="baselines" role="group" aria-label="Baseline">
+          <span>Baseline</span>
+          <button data-baseline="c4g" aria-pressed="true">C4G</button>
+          <button data-baseline="c4g-plus" aria-pressed="false">C4G+</button>
+          <button data-baseline="neoverse" aria-pressed="false">NeoVerse</button>
+          <button data-baseline="neoverse-plus" aria-pressed="false">NeoVerse+</button>
+          <button data-baseline="movies" aria-pressed="false">MoVieS</button>
+          <button data-baseline="4dgt" aria-pressed="false">4DGT</button>
+          <button data-baseline="aeon" aria-pressed="false">AEON</button>
+        </div>
+        <div class="carousel" aria-label="Comparison scenes" role="group">
+          <button class="previous arrow" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="slide">
+            <div class="reference">
+              <canvas width="224" height="224" role="img" aria-label="Ground truth"></canvas>
+              <span class="badge">Ground truth</span>
+            </div>
+            <div class="wipe">
+              <canvas class="baseline" width="224" height="224" role="img"></canvas>
+              <canvas class="ours" width="224" height="224" role="img" aria-label="PixWorld4D rendering"></canvas>
+              <span class="badge">PixWorld4D</span><span class="badge right"></span>
+              <div class="divider"><span aria-hidden="true">↔</span></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Share of PixWorld4D visible" aria-valuetext="50%">
+            </div>
+            <p class="status" role="status" hidden></p>
+            <p class="caption" aria-live="polite"></p>
+            <div class="playback">
+              <button class="play">Play</button>
+              <input type="range" min="0" max="30" value="0" aria-label="Comparison frame">
+              <span class="position"></span>
+            </div>
+          </div>
+          <button class="next arrow" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="dots" role="group" aria-label="Select comparison"></div>
+        <p class="note">C4G+ and NeoVerse+ include the generative enhancement step.</p>
+      </div>
+    </section>
+
+    <section id="bibtex" aria-labelledby="citation-title">
+      <div class="container">
+        <h2 id="citation-title">BibTeX</h2>
+        <div class="citation">
+          <button id="copy" aria-live="polite" hidden>Copy</button>
+          <pre><code>@misc{jiang_pixworld4d,
+  title  = {{PixWorld4D}: Unified Video Generation and {4D} Reconstruction
+            through Gaussian Transport},
+  author = {Jiang, Minchao and Pu, Yuechuan and Li, Hao and Fang, Shuangkang and
+            Chen, Teng and Chi, Cheng and Jia, Qizeng and Wang, Bing and
+            Chen, Guang and Ye, Hangjun and Ma, Xiaoxuan and Zhu, Wentao},
+  year   = {2026},
+  eprint = {2612.34562},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.34562}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Page design inspired by <a href="https://4danything.github.io/">4DAnything</a>.</footer>
+</body>
+</html>
