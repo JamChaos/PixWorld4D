@@ -21,7 +21,7 @@
 
 ## TODO
 
-- [ ] Post the paper on arXiv
+- [x] Post the paper on arXiv
 - [ ] Release inference code
 - [ ] Release model weights
 - [ ] Release training code
